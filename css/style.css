@@ -1,0 +1,99 @@
+/* 폰트임: 글자는 Pretendard, 로고만 Dongle */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Dongle:wght@700&display=swap');
+
+/* 리셋임 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+address {
+  font-style: normal;
+}
+
+/* 색 변수임 (라이트) */
+:root {
+  --bg: #FFF8EF;
+  --surface: #FFFFFF;
+  --surface-2: #F6EADB;
+  --surface-3: #EFE3D3;
+  --border: #EADBC8;
+  --border-strong: #A88B6B;
+  --text: #3B2A20;
+  --text-muted: #7A6455;
+  --brand: #94552E;
+  --brand-soft: #FBF1E8;
+  --point: #A8C686;
+  --point-text: #4F6B32;
+  --point-soft: #F3F7EC;
+  --button: #C9E4A2;
+  --button-text: #3B2A20;
+  --banner: #5E3A26;
+  --error: #BE463D;
+  --overlay: rgba(59, 42, 32, 0.5);
+  --shadow: 0 2px 8px rgba(120, 79, 51, 0.08);
+}
+
+/* 다크모드 색 변수임 (body에 dark-mode 붙으면 바뀔 것임) */
+body.dark-mode {
+  --bg: #1C1A18;
+  --surface: #262321;
+  --surface-2: #2F2C29;
+  --surface-3: #3A3633;
+  --border: #45403B;
+  --border-strong: #7A726A;
+  --text: #F3EEE8;
+  --text-muted: #BDB4AA;
+  --brand: #E5A877;
+  --brand-soft: #42281A;
+  --point: #B9D49A;
+  --point-text: #B9D49A;
+  --point-soft: #2D3D1D;
+  --button: #B9D49A;
+  --button-text: #1C1A18;
+  --banner: #5E3A26;
+  --error: #F08A80;
+  --overlay: rgba(0, 0, 0, 0.6);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* 기본 글자임 */
+body {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 16px;
+  line-height: 26px;
+  word-break: keep-all;
+  background: var(--bg);
+  color: var(--text);
+}
