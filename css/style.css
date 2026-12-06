@@ -1366,3 +1366,360 @@ textarea.input:focus {
     padding: 56px 40px;
   }
 }
+
+/* ===== 반응형: 모바일 (767px 이하) ===== */
+@media (max-width: 767px) {
+  /* 헤더: 로고 + 햄버거만 보일 것임 */
+  .header {
+    height: 64px;
+    padding: 0 20px;
+    justify-content: space-between;
+  }
+
+  .logo-img {
+    width: 34px;
+  }
+
+  .logo-text {
+    font-size: 32px;
+  }
+
+  .menu-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 0 8px;
+  }
+
+  .menu-btn span {
+    height: 2px;
+    border-radius: 1px;
+    background: var(--text);
+    transition: transform 0.3s, opacity 0.3s;
+  }
+
+  /* 메뉴 열리면 X 모양 될 것임 */
+  .menu-btn.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-btn.open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-btn.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* 메뉴는 숨겼다가 open 붙으면 보일 것임 */
+  .gnb {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px 16px;
+    background: var(--bg);
+  }
+
+  .gnb.open {
+    display: flex;
+  }
+
+  .gnb-list {
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+  }
+
+  .gnb-item a {
+    padding: 20px 8px;
+    border-bottom: 1px solid var(--border);
+    font-size: 18px;
+  }
+
+  .gnb-item a.active::after {
+    left: auto;
+    right: 8px;
+    bottom: 50%;
+    margin: 0 0 -3px;
+  }
+
+  .theme-btn {
+    justify-content: flex-start;
+    height: 56px;
+    margin-top: 24px;
+    padding: 0 20px;
+    border-radius: 16px;
+    background: var(--surface-2);
+  }
+
+  .theme-text {
+    display: block;
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  /* 공통 */
+  .sec-h2 {
+    font-size: 26px;
+    line-height: 36px;
+  }
+
+  .sec-desc {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .history,
+  .store,
+  .banner,
+  .contact {
+    width: calc(100% - 32px);
+  }
+
+  .history,
+  .store {
+    padding: 80px 0;
+  }
+
+  .menu {
+    padding: 80px 16px;
+  }
+
+  /* 히어로 */
+  .hero,
+  .hero-img {
+    height: 540px;
+  }
+
+  .hero::after {
+    background: linear-gradient(0deg, rgba(28, 20, 15, 0.8), rgba(28, 20, 15, 0.1));
+  }
+
+  .hero-text {
+    top: auto;
+    left: 20px;
+    right: 20px;
+    bottom: 56px;
+    gap: 12px;
+  }
+
+  .hero-title {
+    font-size: 32px;
+    line-height: 42px;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .hero-desc br {
+    display: none;
+  }
+
+  .hero-btns {
+    width: 100%;
+  }
+
+  .hero-btns a {
+    flex: 1;
+  }
+
+  .hero-prev,
+  .hero-next {
+    display: none;
+  }
+
+  .hero .swiper-pagination {
+    left: 0;
+    right: 0;
+    bottom: 24px;
+    justify-content: center;
+  }
+
+  /* 히스토리: 가로 카드로 바꿀 것임 */
+  .history .sec-title {
+    text-align: left;
+  }
+
+  .story {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .story-item {
+    display: grid;
+    grid-template-columns: 104px 1fr;
+    column-gap: 16px;
+    row-gap: 4px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+  }
+
+  .story-img {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    height: 104px;
+    border-radius: 14px;
+  }
+
+  .story-year,
+  .story-title,
+  .story-desc {
+    grid-column: 2;
+  }
+
+  .story-year {
+    width: 60px;
+    margin: 0;
+    padding: 0;
+    font-size: 12px;
+  }
+
+  .story-title {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .story-desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  /* 제품 */
+  .menu-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .menu-list {
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .menu-card {
+    border-radius: 22px;
+  }
+
+  .menu-img {
+    height: 128px;
+  }
+
+  .menu-info {
+    gap: 4px;
+    padding: 12px;
+  }
+
+  .menu-name {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .menu-desc {
+    display: none;
+  }
+
+  .menu-price {
+    align-self: flex-start;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .menu-new {
+    top: 10px;
+    left: 10px;
+  }
+
+  /* 매장 안내 */
+  .store {
+    gap: 16px;
+  }
+
+  .store-info {
+    padding: 24px;
+    border-radius: 22px;
+  }
+
+  .store-info .sec-h2 {
+    font-size: 26px;
+    line-height: 36px;
+  }
+
+  .hours {
+    margin-top: 16px;
+  }
+
+  .hours-row {
+    padding: 10px 0;
+    font-size: 14px;
+  }
+
+  .store-list {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .store-item {
+    align-items: flex-start;
+  }
+
+  .store-photo {
+    gap: 16px;
+  }
+
+  .store-map,
+  .store-shop {
+    height: 200px;
+    border-radius: 22px;
+  }
+
+  /* 예약 배너 */
+  .banner {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 80px;
+    padding: 32px 24px;
+    border-radius: 28px;
+  }
+
+  .banner-title {
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  .banner-desc {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  /* 푸터 */
+  .footer {
+    flex-direction: column;
+    gap: 16px;
+    padding: 40px 20px;
+  }
+
+  .footer-left {
+    gap: 8px;
+  }
+
+  .footer-info {
+    text-align: left;
+  }
+}
