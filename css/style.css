@@ -1723,3 +1723,117 @@ textarea.input:focus {
     text-align: left;
   }
 }
+
+/* ===== 반응형: 모바일 예약 페이지 ===== */
+@media (max-width: 767px) {
+  .page-top {
+    height: 200px;
+  }
+
+  .page-top-text {
+    top: 44px;
+    left: 20px;
+  }
+
+  .page-top-title {
+    margin-top: 4px;
+    font-size: 30px;
+    line-height: 40px;
+  }
+
+  .page-top-desc {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .contact {
+    gap: 24px;
+    padding: 40px 0 80px;
+  }
+
+  .guide,
+  .form-box {
+    padding: 24px 20px;
+    border-radius: 22px;
+  }
+
+  .guide-title,
+  .form-title {
+    font-size: 22px;
+    line-height: 32px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .input {
+    height: 50px;
+    border-radius: 16px;
+  }
+
+  .pick-list {
+    grid-template-columns: 1fr;
+  }
+
+  .pick-sum {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  /* 빵 고르기 모달은 아래에서 올라오는 시트로 바뀔 것임 */
+  .bread-modal {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .bread-modal .modal-box {
+    padding: 28px 20px 20px;
+    border-radius: 28px 28px 0 0;
+  }
+
+  .modal-title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .bread-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    max-height: 440px;
+    overflow-y: auto;
+  }
+
+  .bread-info {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .qty {
+    justify-content: space-between;
+  }
+
+  .modal-foot {
+    gap: 12px;
+  }
+
+  .modal-count {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .select-text {
+    display: none;
+  }
+
+  .done-modal .modal-box {
+    padding: 32px 20px 20px;
+  }
+
+  .done-modal .modal-title {
+    font-size: 22px;
+    line-height: 30px;
+  }
+}
