@@ -321,3 +321,116 @@ body.dark-mode .theme-btn .moon {
   text-align: right;
   line-height: 30px;
 }
+
+/* ===== 메인: 히어로 ===== */
+.hero {
+  position: relative;
+  height: 640px;
+  overflow: hidden;
+}
+
+.hero-swiper {
+  height: 100%;
+}
+
+.hero-img {
+  width: 100%;
+  height: 640px;
+  object-fit: cover;
+}
+
+/* 사진 위 어두운 그라데이션임 */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(28, 20, 15, 0.78), rgba(28, 20, 15, 0.25) 65%, rgba(28, 20, 15, 0.05));
+  pointer-events: none;
+}
+
+.hero-text {
+  position: absolute;
+  top: 136px;
+  left: 120px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  color: #FFFFFF;
+}
+
+.hero-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.hero-chip::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--button);
+}
+
+.hero-title {
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 74px;
+  letter-spacing: -1.12px;
+}
+
+.hero-desc {
+  font-size: 18px;
+  line-height: 28px;
+  color: #F6EADB;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.hero .btn-line {
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+/* 이전·다음 버튼임 */
+.hero-prev,
+.hero-next {
+  position: absolute;
+  bottom: 48px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.hero-prev {
+  right: 184px;
+}
+
+.hero-next {
+  right: 120px;
+}
+
+/* 점 페이지 표시임 */
+.hero .swiper-pagination {
+  position: absolute;
+  left: 120px;
+  bottom: 70px;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+}
