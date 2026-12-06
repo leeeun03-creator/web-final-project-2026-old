@@ -1340,6 +1340,17 @@ textarea.input:focus {
     grid-template-columns: 1fr;
   }
 
+  .store-photo {
+    flex-direction: row;
+  }
+
+  .store-map,
+  .store-shop {
+    flex: 1;
+    min-width: 0;
+    height: 300px;
+  }
+
   .banner {
     margin-bottom: 120px;
   }
@@ -1680,6 +1691,7 @@ textarea.input:focus {
   }
 
   .store-photo {
+    flex-direction: column;
     gap: 16px;
   }
 
