@@ -602,3 +602,114 @@ body.dark-mode .theme-btn .moon {
   font-weight: 600;
   line-height: 28px;
 }
+
+/* ===== 메인: 매장 안내 ===== */
+.store {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 160px 0;
+}
+
+.store-info {
+  padding: 48px;
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.store-info .sec-h2 {
+  font-size: 32px;
+  line-height: 42px;
+}
+
+.hours {
+  margin-top: 32px;
+}
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.hours-row:last-child {
+  border-bottom: none;
+}
+
+.hours-day {
+  font-weight: 600;
+}
+
+.hours-time.off {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.store-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 32px;
+  color: var(--text-muted);
+}
+
+.store-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.store-item .icon {
+  width: 20px;
+}
+
+.store-photo {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.store-map,
+.store-shop {
+  width: 100%;
+  border-radius: 28px;
+  object-fit: cover;
+}
+
+.store-map {
+  height: 300px;
+}
+
+.store-shop {
+  flex: 1;
+  min-height: 236px;
+}
+
+/* ===== 메인: 예약 배너 ===== */
+.banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto 160px;
+  padding: 48px 56px;
+  border-radius: 32px;
+  background: var(--banner);
+  color: #FFFFFF;
+}
+
+.banner-title {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+.banner-desc {
+  margin-top: 8px;
+  color: #F6EADB;
+}
