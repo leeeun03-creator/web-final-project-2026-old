@@ -1275,3 +1275,94 @@ textarea.input:focus {
   width: 100%;
   margin-top: 16px;
 }
+
+/* 다크 모드 글자는 모바일 메뉴에서만 보일 것임 */
+.theme-text {
+  display: none;
+}
+
+/* ===== 반응형: 태블릿 (768px ~ 1439px) ===== */
+@media (max-width: 1439px) {
+  .header {
+    padding: 0 40px;
+  }
+
+  .gnb-list {
+    gap: 28px;
+  }
+
+  .hero-text {
+    left: 40px;
+  }
+
+  .hero .swiper-pagination {
+    left: 40px;
+  }
+
+  .hero-next {
+    right: 40px;
+  }
+
+  .hero-prev {
+    right: 104px;
+  }
+
+  .history,
+  .store,
+  .banner,
+  .contact {
+    width: calc(100% - 80px);
+  }
+
+  .menu {
+    padding: 120px 40px;
+  }
+
+  .history,
+  .store {
+    padding: 120px 0;
+  }
+
+  .story {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 24px;
+  }
+
+  .story::before {
+    display: none;
+  }
+
+  .menu-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .store {
+    grid-template-columns: 1fr;
+  }
+
+  .banner {
+    margin-bottom: 120px;
+  }
+
+  .page-top-text {
+    left: 40px;
+  }
+
+  .contact {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 64px 0 120px;
+  }
+
+  .guide {
+    width: 100%;
+  }
+
+  .guide-img {
+    display: none;
+  }
+
+  .footer {
+    padding: 56px 40px;
+  }
+}
