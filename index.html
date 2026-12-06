@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="몽글 - 하루 전에 예약하고 아침에 픽업하는 동네 빵집">
+  <title>몽글 | 미리 예약하고 픽업하는 빵집</title>
+  <link rel="icon" href="images/logo/favicon.ico">
+</head>
+<body>
+  <!-- 헤더임 -->
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="images/logo/symbol-light.svg" alt="">
+      <span>몽글</span>
+    </a>
+
+    <nav class="gnb">
+      <ul>
+        <li><a href="#home" class="active">홈</a></li>
+        <li><a href="#history">히스토리</a></li>
+        <li><a href="#menu">제품</a></li>
+        <li><a href="#store">매장 안내</a></li>
+        <li><a href="contact.html">빵 픽업 예약</a></li>
+      </ul>
+      <!-- 다크모드 버튼임 -->
+      <button type="button" class="theme-btn" aria-label="다크모드 켜기/끄기">
+        <img src="images/icon/moon.svg" alt="">
+        <span class="switch"></span>
+      </button>
+    </nav>
+
+    <!-- 모바일 햄버거 버튼임 -->
+    <button type="button" class="menu-btn" aria-label="메뉴 열기">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- 1. 히어로 (Swiper 슬라이드 넣을 것임) -->
+    <section id="home" class="hero">
+      <div class="swiper hero-swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><img src="images/photo/hero.jpg" alt="오븐에서 갓 구운 둥근 빵들"></div>
+          <div class="swiper-slide"><img src="images/photo/display.jpg" alt="빵이 가득 진열된 몽글 진열대"></div>
+          <div class="swiper-slide"><img src="images/photo/shop.jpg" alt="몽글 매장 안 모습"></div>
+        </div>
+        <div class="swiper-pagination"></div>
+        <button type="button" class="hero-prev" aria-label="이전 사진"><img src="images/icon/prev.svg" alt=""></button>
+        <button type="button" class="hero-next" aria-label="다음 사진"><img src="images/icon/next.svg" alt=""></button>
+      </div>
+
+      <div class="hero-text">
+        <p class="chip">출근길 픽업 · 아침 7시 오픈</p>
+        <h1>줄 서지 말고,<br>미리 담아두세요</h1>
+        <p>하루 전에 예약하면, 출근길 7시에<br>갓 구운 빵이 기다리고 있어요.</p>
+        <div class="btns">
+          <a href="contact.html" class="btn">빵 예약하기 <img src="images/icon/arrow.svg" alt=""></a>
+          <a href="#menu" class="btn btn-line">메뉴 보기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 히스토리 -->
+    <section id="history" class="history">
+      <div class="title">
+        <p class="label">OUR STORY</p>
+        <h2>작은 오븐에서 시작한 몽글</h2>
+        <p>2019년 동네 골목의 작은 가게에서 시작해, 지금은 미리 예약하고 픽업하는 빵집이 되었어요.</p>
+      </div>
+
+      <ol class="story">
+        <li>
+          <span class="year">2019</span>
+          <img src="images/photo/knead.jpg" alt="손으로 빵 반죽을 하는 모습">
+          <h3>작은 가게 오픈</h3>
+          <p>손으로 반죽하던 열 평 남짓한 가게에서 첫 소금빵을 구웠어요.</p>
+        </li>
+        <li>
+          <span class="year">2021</span>
+          <img src="images/photo/bake.jpg" alt="갓 구운 길쭉한 빵">
+          <h3>매일 아침 굽는 빵</h3>
+          <p>새벽 4시부터 굽기 시작해 아침 7시에 문을 열어요.</p>
+        </li>
+        <li>
+          <span class="year">2023</span>
+          <img src="images/photo/shop.jpg" alt="넓어진 몽글 매장">
+          <h3>지금 자리로 이전</h3>
+          <p>넓은 매장으로 옮기며 빵 픽업 예약을 시작했어요.</p>
+        </li>
+        <li>
+          <span class="year now">2026</span>
+          <img src="images/photo/display.jpg" alt="빵이 가득한 진열대">
+          <h3>오늘의 몽글</h3>
+          <p>하루 300개, 예약한 빵이 이름표를 달고 기다려요.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 3. 제품 -->
+    <section id="menu" class="menu">
+      <div class="menu-head">
+        <div class="title">
+          <p class="label">MENU</p>
+          <h2>오늘의 인기 빵</h2>
+          <p>모든 빵은 픽업 하루 전까지 예약할 수 있어요.</p>
+        </div>
+        <ul class="tags">
+          <li>하루 전 예약</li>
+          <li>픽업 전용</li>
+        </ul>
+      </div>
+
+      <ul class="menu-list">
+        <li class="card">
+          <span class="new">NEW</span>
+          <img src="images/photo/salt.jpg" alt="바구니에 담긴 소금빵">
+          <div class="info">
+            <h3>소금빵</h3>
+            <p>겉은 바삭, 속은 버터 향이 가득한 시그니처</p>
+            <strong>3,500원</strong>
+          </div>
+        </li>
+        <li class="card">
+          <img src="images/photo/fig.jpg" alt="무화과와 함께 놓인 깜빠뉴 조각">
+          <div class="info">
+            <h3>무화과 깜빠뉴</h3>
+            <p>통무화과를 듬뿍 넣은 천연발효 빵</p>
+            <strong>6,800원</strong>
+          </div>
+        </li>
+        <li class="card">
+          <img src="images/photo/milk.jpg" alt="쟁반에 담긴 우유 식빵">
+          <div class="info">
+            <h3>우유 식빵</h3>
+            <p>아침 토스트용 폭신한 우유 식빵</p>
+            <strong>5,500원</strong>
+          </div>
+        </li>
+        <li class="card">
+          <img src="images/photo/crois.jpg" alt="도마 위의 크루아상">
+          <div class="info">
+            <h3>크루아상</h3>
+            <p>27겹 결이 살아 있는 프랑스 버터 크루아상</p>
+            <strong>4,200원</strong>
+          </div>
+        </li>
+        <li class="card">
+          <img src="images/photo/scone.jpg" alt="잼과 크림을 곁들인 스콘">
+          <div class="info">
+            <h3>얼그레이 스콘</h3>
+            <p>홍차 향이 은은한 촉촉한 스콘</p>
+            <strong>3,800원</strong>
+          </div>
+        </li>
+        <li class="card">
+          <img src="images/photo/baguette.jpg" alt="나무 판 위의 바게트">
+          <div class="info">
+            <h3>바게트</h3>
+            <p>겉은 바삭, 속은 쫄깃한 프랑스 바게트</p>
+            <strong>4,000원</strong>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. 매장 안내 -->
+    <section id="store" class="store">
+      <div class="store-info">
+        <p class="label">VISIT US</p>
+        <h2>매장 안내</h2>
+        <dl class="hours">
+          <div>
+            <dt>화 – 금</dt>
+            <dd>07:00 – 19:00</dd>
+          </div>
+          <div>
+            <dt>토 – 일</dt>
+            <dd>08:00 – 19:00</dd>
+          </div>
+          <div>
+            <dt>월요일</dt>
+            <dd class="off">정기 휴무</dd>
+          </div>
+        </dl>
+        <ul class="contact-list">
+          <li><img src="images/icon/pin.svg" alt="주소">제주시 몽글로 12, 1층 (가상)</li>
+          <li><img src="images/icon/phone.svg" alt="전화">064-000-1234</li>
+          <li><img src="images/icon/clock.svg" alt="픽업 안내">픽업 하루 전까지 예약 · 당일 10분 전 준비 완료</li>
+        </ul>
+      </div>
+      <div class="store-img">
+        <img src="images/photo/map.png" alt="몽글 매장 위치 지도 (가상)">
+        <img src="images/photo/shop.jpg" alt="몽글 매장 안 모습">
+      </div>
+    </section>
+
+    <!-- 예약 배너임 -->
+    <div class="banner">
+      <div>
+        <h2>미리 예약하고 편하게 픽업하세요</h2>
+        <p>하루 전까지 예약하면 원하는 시간에 바로 받아 갈 수 있어요.</p>
+      </div>
+      <a href="contact.html" class="btn">빵 픽업 예약하기 <img src="images/icon/arrow.svg" alt=""></a>
+    </div>
+  </main>
+
+  <!-- 푸터임 -->
+  <footer class="footer">
+    <div>
+      <a href="index.html" class="logo">
+        <img src="images/logo/symbol-light.svg" alt="">
+        <span>몽글</span>
+      </a>
+      <p>미리 예약하고 픽업하는 동네 빵집</p>
+      <p class="copy">© 2026 몽글 · 가상 브랜드 · 이미지 Unsplash · Pexels 사용</p>
+    </div>
+    <address>
+      제주시 몽글로 12, 1층 (가상)<br>
+      화–금 07:00–19:00 · 토–일 08:00–19:00 · 월 휴무<br>
+      064-000-1234
+    </address>
+  </footer>
+</body>
+</html>
