@@ -97,3 +97,227 @@ body {
   background: var(--bg);
   color: var(--text);
 }
+
+/* ===== 공통 ===== */
+
+/* 버튼임 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--button);
+  color: var(--button-text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  transition: opacity 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn .arrow {
+  width: 18px;
+}
+
+.btn-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  border: 2px solid var(--brand);
+  border-radius: 999px;
+  color: var(--brand);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+/* 섹션 제목임 */
+.sec-label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: 1.68px;
+  color: var(--brand);
+}
+
+.sec-h2 {
+  margin-top: 8px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 52px;
+  letter-spacing: -0.8px;
+}
+
+.sec-desc {
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--text-muted);
+}
+
+/* ===== 헤더 ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  height: 80px;
+  padding: 0 48px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo-img {
+  width: 40px;
+}
+
+.logo-text {
+  font-family: 'Dongle', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 30px;
+  letter-spacing: 1.4px;
+  color: var(--brand);
+}
+
+.gnb {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.gnb-list {
+  display: flex;
+  gap: 40px;
+  margin: 0 auto;
+}
+
+.gnb-item a {
+  position: relative;
+  display: block;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.gnb-item a:hover,
+.gnb-item a.active {
+  color: var(--text);
+}
+
+.gnb-item a.active {
+  font-weight: 600;
+}
+
+/* 지금 페이지 메뉴 아래 점임 */
+.gnb-item a.active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--point);
+}
+
+/* 다크모드 버튼임 */
+.theme-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+}
+
+.theme-btn .moon {
+  width: 20px;
+}
+
+.switch {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--border-strong);
+  transition: background 0.3s;
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  transition: left 0.3s;
+}
+
+/* 다크모드일 때 스위치 켜질 것임 */
+body.dark-mode .switch {
+  background: var(--point);
+}
+
+body.dark-mode .switch::after {
+  left: 24px;
+}
+
+body.dark-mode .theme-btn .moon {
+  filter: invert(1);
+}
+
+/* 햄버거는 모바일에서만 보일 것임 */
+.menu-btn {
+  display: none;
+}
+
+/* ===== 푸터 ===== */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 56px 120px;
+  background: var(--surface-2);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer .logo-img {
+  width: 36px;
+}
+
+.footer .logo-text {
+  font-size: 33px;
+  line-height: 28px;
+}
+
+.footer-desc,
+.footer-copy {
+  color: var(--text-muted);
+}
+
+.footer-info {
+  text-align: right;
+  line-height: 30px;
+}
