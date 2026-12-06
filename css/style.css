@@ -434,3 +434,79 @@ body.dark-mode .theme-btn .moon {
   display: flex;
   gap: 8px;
 }
+
+/* ===== 메인: 히스토리 ===== */
+.history {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 160px 0;
+}
+
+.history .sec-title {
+  text-align: center;
+}
+
+.story {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 72px;
+}
+
+/* 연도 뒤 가로 선임 */
+.story::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--border);
+}
+
+.story-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.story-year {
+  align-self: flex-start;
+  width: 72px;
+  margin-bottom: 10px;
+  padding: 4px 0;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--brand);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  text-align: center;
+}
+
+.story-year.now {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--surface);
+}
+
+.story-img {
+  width: 100%;
+  height: 212px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+.story-title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.story-desc {
+  margin-top: -6px;
+  color: var(--text-muted);
+}
