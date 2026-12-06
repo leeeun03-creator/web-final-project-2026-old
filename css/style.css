@@ -685,8 +685,7 @@ body.dark-mode .theme-btn .moon {
 }
 
 .store-shop {
-  flex: 1;
-  min-height: 236px;
+  height: 236px;
 }
 
 /* ===== 메인: 예약 배너 ===== */
