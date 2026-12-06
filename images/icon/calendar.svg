@@ -1,0 +1,9 @@
+<svg width="22" height="20" viewBox="0 0 22 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon">
+<path id="Vector" d="M5.5 4H16.5C17.8807 4 19 5.11929 19 6.5V15.5C19 16.8807 17.8807 18 16.5 18H5.5C4.11929 18 3 16.8807 3 15.5V6.5C3 5.11929 4.11929 4 5.5 4Z" stroke="#7A6455"/>
+<g id="Vector_2">
+<path d="M3 8H19ZM7.5 2V5.69231ZM14.5 2V5.69231Z" fill="black"/>
+<path d="M3 8H19M7.5 2V5.69231M14.5 2V5.69231" stroke-linecap="round" stroke="#7A6455"/>
+</g>
+</g>
+</svg>

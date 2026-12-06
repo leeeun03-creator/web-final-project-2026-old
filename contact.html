@@ -176,5 +176,131 @@
       064-000-1234
     </address>
   </footer>
+
+  <!-- 빵 고르기 모달임 (바깥 누르면 닫힐 것임) -->
+  <div class="modal bread-modal">
+    <div class="modal-box">
+      <h2 class="modal-title">빵 고르기</h2>
+      <p class="modal-desc">여러 개를 골라도 괜찮아요.</p>
+      <ul class="bread-list">
+        <li class="bread" data-price="3500">
+          <img class="bread-img" src="images/photo/salt.jpg" alt="바구니에 담긴 소금빵">
+          <div class="bread-info">
+            <div class="bread-text">
+              <strong class="bread-name">소금빵</strong>
+              <span class="bread-price">3,500원</span>
+            </div>
+            <div class="qty">
+              <button type="button" class="minus" aria-label="소금빵 빼기">−</button>
+              <span class="count">0</span>
+              <button type="button" class="plus" aria-label="소금빵 더하기">+</button>
+            </div>
+          </div>
+        </li>
+        <li class="bread" data-price="4000">
+          <img class="bread-img" src="images/photo/baguette.jpg" alt="나무 판 위의 바게트">
+          <div class="bread-info">
+            <div class="bread-text">
+              <strong class="bread-name">바게트</strong>
+              <span class="bread-price">4,000원</span>
+            </div>
+            <div class="qty">
+              <button type="button" class="minus" aria-label="바게트 빼기">−</button>
+              <span class="count">0</span>
+              <button type="button" class="plus" aria-label="바게트 더하기">+</button>
+            </div>
+          </div>
+        </li>
+        <li class="bread" data-price="4200">
+          <img class="bread-img" src="images/photo/crois.jpg" alt="도마 위의 크루아상">
+          <div class="bread-info">
+            <div class="bread-text">
+              <strong class="bread-name">크루아상</strong>
+              <span class="bread-price">4,200원</span>
+            </div>
+            <div class="qty">
+              <button type="button" class="minus" aria-label="크루아상 빼기">−</button>
+              <span class="count">0</span>
+              <button type="button" class="plus" aria-label="크루아상 더하기">+</button>
+            </div>
+          </div>
+        </li>
+        <li class="bread" data-price="6800">
+          <img class="bread-img" src="images/photo/fig.jpg" alt="무화과 깜빠뉴 조각">
+          <div class="bread-info">
+            <div class="bread-text">
+              <strong class="bread-name">무화과 깜빠뉴</strong>
+              <span class="bread-price">6,800원</span>
+            </div>
+            <div class="qty">
+              <button type="button" class="minus" aria-label="무화과 깜빠뉴 빼기">−</button>
+              <span class="count">0</span>
+              <button type="button" class="plus" aria-label="무화과 깜빠뉴 더하기">+</button>
+            </div>
+          </div>
+        </li>
+        <li class="bread" data-price="3800">
+          <img class="bread-img" src="images/photo/scone.jpg" alt="얼그레이 스콘">
+          <div class="bread-info">
+            <div class="bread-text">
+              <strong class="bread-name">얼그레이 스콘</strong>
+              <span class="bread-price">3,800원</span>
+            </div>
+            <div class="qty">
+              <button type="button" class="minus" aria-label="얼그레이 스콘 빼기">−</button>
+              <span class="count">0</span>
+              <button type="button" class="plus" aria-label="얼그레이 스콘 더하기">+</button>
+            </div>
+          </div>
+        </li>
+        <li class="bread" data-price="5500">
+          <img class="bread-img" src="images/photo/milk.jpg" alt="우유 식빵">
+          <div class="bread-info">
+            <div class="bread-text">
+              <strong class="bread-name">우유 식빵</strong>
+              <span class="bread-price">5,500원</span>
+            </div>
+            <div class="qty">
+              <button type="button" class="minus" aria-label="우유 식빵 빼기">−</button>
+              <span class="count">0</span>
+              <button type="button" class="plus" aria-label="우유 식빵 더하기">+</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <div class="modal-foot">
+        <p class="modal-count"><strong class="select-num">0개 선택</strong> <span class="select-text"></span></p>
+        <button type="button" class="btn done-btn">선택 완료</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 예약 접수 모달임 -->
+  <div class="modal done-modal">
+    <div class="modal-box">
+      <img class="done-icon" src="images/icon/check.svg" alt="">
+      <h2 class="modal-title">예약 신청이 접수되었어요!</h2>
+      <p class="modal-desc">영업시간 안에 문자로 연락드릴게요.</p>
+      <dl class="summary">
+        <div class="summary-row">
+          <dt>이름</dt>
+          <dd class="sum-name"></dd>
+        </div>
+        <div class="summary-row">
+          <dt>픽업 날짜</dt>
+          <dd class="sum-date"></dd>
+        </div>
+        <div class="summary-row">
+          <dt>빵</dt>
+          <dd class="sum-bread"></dd>
+        </div>
+        <div class="summary-row total">
+          <dt>합계</dt>
+          <dd class="sum-total"></dd>
+        </div>
+      </dl>
+      <button type="button" class="btn ok-btn">확인</button>
+    </div>
+  </div>
 </body>
 </html>
