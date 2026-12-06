@@ -90,7 +90,73 @@
         </p>
       </section>
 
-      <!-- 예약 신청서 (다음에 넣을 것임) -->
+      <!-- 예약 신청서임 -->
+      <section class="form-box">
+        <h2 class="form-title">예약 신청서</h2>
+        <p class="form-desc">* 표시는 꼭 입력해 주세요.</p>
+
+        <form class="form" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="name" class="field-label">이름 <span class="req">*</span></label>
+              <input type="text" id="name" class="input" placeholder="홍길동">
+              <p class="msg">이름을 입력해 주세요.</p>
+            </div>
+            <div class="field">
+              <label for="phone" class="field-label">연락처 <span class="req">*</span></label>
+              <input type="tel" id="phone" class="input" placeholder="010-0000-0000">
+              <p class="msg">010-0000-0000 형식으로 입력해 주세요.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email" class="field-label">이메일 <span class="sub">(선택) 예약 확인 메일 받기</span></label>
+            <input type="email" id="email" class="input" placeholder="example@email.com">
+            <p class="msg">이메일 형식이 맞지 않아요.</p>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="type" class="field-label">문의 유형 <span class="req">*</span></label>
+              <select id="type" class="input">
+                <option value="">선택해 주세요</option>
+                <option value="예약">예약</option>
+                <option value="단체 주문">단체 주문</option>
+                <option value="기타">기타</option>
+              </select>
+              <p class="msg">문의 유형을 선택해 주세요.</p>
+            </div>
+            <div class="field">
+              <label for="pickupDate" class="field-label">픽업 날짜 <span class="req">*</span></label>
+              <input type="text" id="pickupDate" class="input" placeholder="날짜를 선택해 주세요">
+              <p class="hint">달력에서 내일부터 고를 수 있어요.</p>
+              <p class="msg">픽업 날짜를 선택해 주세요.</p>
+            </div>
+          </div>
+
+          <!-- 빵 종류 (모달에서 고른 빵이 여기 보일 것임) -->
+          <div class="field">
+            <p class="field-label">빵 종류 (여러 개 선택 가능)</p>
+            <button type="button" class="btn-line pick-btn">
+              <img src="images/icon/plus.svg" alt="" class="icon"> 빵 고르기
+            </button>
+            <div class="pick">
+              <ul class="pick-list"></ul>
+              <p class="pick-total">
+                <span class="pick-count">합계 (0개)</span>
+                <strong class="pick-sum">0원</strong>
+              </p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="memo" class="field-label">요청사항</label>
+            <textarea id="memo" class="input" placeholder="예) 소금빵은 따로 포장해 주세요."></textarea>
+          </div>
+
+          <button type="submit" class="btn submit-btn">예약 신청하기</button>
+        </form>
+      </section>
     </div>
   </main>
 
