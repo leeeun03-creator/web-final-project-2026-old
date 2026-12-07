@@ -1,5 +1,17 @@
 // 예약 페이지 코드임
 
+// 픽업 날짜 달력임 (Flatpickr, 내일부터 고를 수 있음)
+const datePicker = flatpickr('#pickupDate', {
+  locale: 'ko',
+  dateFormat: 'Y-m-d',
+  minDate: new Date().fp_incr(1),
+  disableMobile: true,
+  // 날짜 고르면 빨간 표시 지울 것임
+  onChange: function () {
+    document.querySelector('#pickupDate').parentElement.classList.remove('error');
+  }
+});
+
 // 빵 고르기 모달임
 const pickBtn = document.querySelector('.pick-btn');
 const breadModal = document.querySelector('.bread-modal');
@@ -173,6 +185,7 @@ function openDone() {
 okBtn.addEventListener('click', function () {
   doneModal.classList.remove('open');
   form.reset();
+  datePicker.clear();
 
   breads.forEach(function (bread) {
     bread.querySelector('.count').textContent = 0;

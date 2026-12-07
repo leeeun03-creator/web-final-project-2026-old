@@ -1877,3 +1877,19 @@ textarea.input:focus {
 body.dark-mode .logo-img {
   content: url(../images/logo/symbol-dark.svg);
 }
+
+/* Flatpickr 달력 색 바꿀 것임 */
+.flatpickr-calendar {
+  border-radius: 16px;
+  font-family: 'Pretendard', sans-serif;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.selected:hover {
+  border-color: var(--brand);
+  background: var(--brand);
+}
+
+.flatpickr-day.today {
+  border-color: var(--point);
+}
