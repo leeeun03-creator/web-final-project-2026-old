@@ -118,3 +118,43 @@ function showPick() {
 
 // 처음엔 − 버튼 흐리게 할 것임
 updateModal();
+
+// 폼 검사임
+const form = document.querySelector('.form');
+const nameInput = document.querySelector('#name');
+const phoneInput = document.querySelector('#phone');
+const emailInput = document.querySelector('#email');
+const typeInput = document.querySelector('#type');
+const dateInput = document.querySelector('#pickupDate');
+
+// 틀리면 칸에 error 붙이고, 맞으면 뗄 것임
+function check(input, isWrong) {
+  if (isWrong) {
+    input.parentElement.classList.add('error');
+  } else {
+    input.parentElement.classList.remove('error');
+  }
+}
+
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  const phoneRule = /^010-\d{4}-\d{4}$/;
+  const emailRule = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  check(nameInput, nameInput.value.trim() === '');
+  check(phoneInput, !phoneRule.test(phoneInput.value));
+  // 이메일은 썼을 때만 검사할 것임
+  check(emailInput, emailInput.value !== '' && !emailRule.test(emailInput.value));
+  check(typeInput, typeInput.value === '');
+  check(dateInput, dateInput.value === '');
+});
+
+// 다시 입력하면 빨간 표시 지울 것임
+const inputs = document.querySelectorAll('.form .input');
+
+inputs.forEach(function (input) {
+  input.addEventListener('input', function () {
+    input.parentElement.classList.remove('error');
+  });
+});
