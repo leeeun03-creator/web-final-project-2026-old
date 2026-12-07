@@ -124,6 +124,7 @@ function showPick() {
   // 고른 빵 있을 때만 보일 것임
   if (num > 0) {
     pick.classList.add('show');
+    pickBtn.parentElement.classList.remove('error');
   } else {
     pick.classList.remove('show');
   }
@@ -140,27 +141,86 @@ const emailInput = document.querySelector('#email');
 const typeInput = document.querySelector('#type');
 const dateInput = document.querySelector('#pickupDate');
 
-// 틀리면 칸에 error 붙이고, 맞으면 뗄 것임
-function check(input, isWrong) {
-  if (isWrong) {
-    input.parentElement.classList.add('error');
+// 에러 문구 있으면 칸에 error 붙이고 문구 바꿀 것임, 없으면 뗄 것임
+function check(input, msg) {
+  const field = input.parentElement;
+
+  if (msg !== '') {
+    field.classList.add('error');
+    field.querySelector('.msg').textContent = msg;
   } else {
-    input.parentElement.classList.remove('error');
+    field.classList.remove('error');
   }
+}
+
+// 모달에서 고른 빵 개수 셀 것임
+function breadCount() {
+  let num = 0;
+  breads.forEach(function (bread) {
+    num = num + Number(bread.querySelector('.count').textContent);
+  });
+  return num;
 }
 
 form.addEventListener('submit', function (e) {
   e.preventDefault();
 
+  const nameRule = /^[가-힣a-zA-Z\s]+$/;
   const phoneRule = /^010-\d{4}-\d{4}$/;
   const emailRule = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const name = nameInput.value.trim();
+  const phone = phoneInput.value.trim();
+  const email = emailInput.value.trim();
 
-  check(nameInput, nameInput.value.trim() === '');
-  check(phoneInput, !phoneRule.test(phoneInput.value));
-  // 이메일은 썼을 때만 검사할 것임
-  check(emailInput, emailInput.value !== '' && !emailRule.test(emailInput.value));
-  check(typeInput, typeInput.value === '');
-  check(dateInput, dateInput.value === '');
+  // 이름: 빈칸 → 2글자 이상 → 한글·영어만
+  let msg = '';
+  if (name === '') {
+    msg = '이름을 입력해 주세요.';
+  } else if (name.length < 2) {
+    msg = '이름은 2글자 이상 입력해 주세요.';
+  } else if (!nameRule.test(name)) {
+    msg = '이름은 한글이나 영어로 입력해 주세요.';
+  }
+  check(nameInput, msg);
+
+  // 연락처: 빈칸 → 010-0000-0000 형식
+  msg = '';
+  if (phone === '') {
+    msg = '연락처를 입력해 주세요.';
+  } else if (!phoneRule.test(phone)) {
+    msg = '010-0000-0000 형식으로 입력해 주세요.';
+  }
+  check(phoneInput, msg);
+
+  // 이메일: 선택이라 썼을 때만 형식 검사할 것임
+  msg = '';
+  if (email !== '' && !emailRule.test(email)) {
+    msg = '이메일 형식으로 입력해 주세요. (예: example@email.com)';
+  }
+  check(emailInput, msg);
+
+  // 문의 유형: 안 고르면 에러
+  msg = '';
+  if (typeInput.value === '') {
+    msg = '문의 유형을 선택해 주세요.';
+  }
+  check(typeInput, msg);
+
+  // 픽업 날짜: 안 고르면 에러
+  msg = '';
+  if (dateInput.value === '') {
+    msg = '픽업 날짜를 선택해 주세요.';
+  }
+  check(dateInput, msg);
+
+  // 빵: 예약은 1개 이상, 단체 주문은 10개 이상
+  msg = '';
+  if (typeInput.value === '예약' && breadCount() < 1) {
+    msg = '빵을 1개 이상 골라 주세요.';
+  } else if (typeInput.value === '단체 주문' && breadCount() < 10) {
+    msg = '단체 주문은 빵을 10개 이상 골라 주세요.';
+  }
+  check(pickBtn, msg);
 
   // 틀린 칸이 없으면 접수 완료 모달 열 것임
   if (form.querySelector('.field.error') === null) {
