@@ -14,7 +14,7 @@
 
 ### 1-1. 색상 · 2단계 토큰 구조
 
-**① Primitive (단계별 팔레트)** · 색 이름 + 단계. 화면에서 직접 쓰지 않음
+**① Primitive (단계별 팔레트)** · 색 이름 + 단계. Figma에서 쓰는 팔레트이고, 코드에는 ② 변수의 값으로만 들어감
 
 | 팔레트 | 단계 | 용도 |
 |---|---|---|
@@ -38,15 +38,15 @@
 | `--text` | 본문 글자 | neutral-800 | charcoal-50 | 13.0 / 15.0 ✓ |
 | `--text-muted` | 보조 글자 | neutral-600 | charcoal-200 | 5.6 / 7.6 ✓ |
 | `--button` | 채운 버튼 배경 | pistachio-200 | pistachio-300 | |
-| `--on-button` | 채운 버튼 글자 | neutral-800 | charcoal-900 | 9.8 / 10.7 ✓ |
-| `--primary` | 포인트 점 · 칩 · 포커스 링 | pistachio-400 | pistachio-300 | |
-| `--primary-text` | 글자용 피스타치오 | pistachio-700 | pistachio-300 | 5.1 / 8.6 ✓ |
+| `--button-text` | 채운 버튼 글자 | neutral-800 | charcoal-900 | 9.8 / 10.7 ✓ |
+| `--point` | 포인트 점 · 칩 · 포커스 링 | pistachio-400 | pistachio-300 | |
+| `--point-text` | 글자용 피스타치오 | pistachio-700 | pistachio-300 | 5.1 / 8.6 ✓ |
 | `--brand` | 로고 · 가격 · 테두리 버튼 | brown-600 | brown-300 | 5.5 / 8.4 ✓ |
-| `--banner-bg` / `--banner-text` | 예약 배너 | brown-800 / neutral-0 | brown-800 / charcoal-50 | 10.0 / 8.6 ✓ |
+| `--banner` | 예약 배너 배경 (제목 흰색, 설명 neutral-100) | brown-800 | brown-800 | 10.0 · 8.4 ✓ |
 | `--error` | 에러 테두리 · 문구 | red-500 | red-300 | 5.1 / 6.4 ✓ |
 
 - 대비는 WCAG 2.1 AA 기준(글자 4.5:1, 큰 글자 · UI 테두리 3:1)으로 모두 통과했습니다.
-- 피스타치오는 채운 버튼과 점 · 칩 · 포커스 링에만 조금 씁니다. 버튼 글자는 흰색이면 대비가 모자라서 진한 브라운(`--on-button`)을 씁니다.
+- 피스타치오는 채운 버튼과 점 · 칩 · 포커스 링에만 조금 씁니다. 버튼 글자는 흰색이면 대비가 모자라서 진한 브라운(`--button-text`)을 씁니다.
 
 ### 1-2. 타이포그래피 (Pretendard · 최소 12px)
 
@@ -70,7 +70,7 @@
 | B4 | Regular 400 | 12 / 12 | 20 / 20 | 캡션 · (선택) · 힌트 |
 | Label | SemiBold 600 | 14 / 12 | 22 / 20 | 영문 섹션 라벨 (OUR STORY) |
 
-HTML에서는 `class="h3"`, `class="t3"`, `class="b2"`처럼 씁니다.
+코드에서는 토큰 이름 대신 `.hero-title`(H1), `.sec-h2`(H3), `.menu-name`(T1)처럼 각 요소 클래스에 같은 크기를 넣었습니다.
 
 ### 1-3. 간격 · 모서리 · 컴포넌트
 
