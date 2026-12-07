@@ -340,11 +340,10 @@ body.dark-mode .theme-btn .moon {
 }
 
 /* 사진 위 어두운 그라데이션임 */
-.hero::after {
+.hero .swiper-slide::after {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 1;
   background: linear-gradient(90deg, rgba(28, 20, 15, 0.78), rgba(28, 20, 15, 0.25) 65%, rgba(28, 20, 15, 0.05));
   pointer-events: none;
 }
@@ -433,6 +432,23 @@ body.dark-mode .theme-btn .moon {
   z-index: 3;
   display: flex;
   gap: 8px;
+  width: auto;
+}
+
+/* Swiper 점 모양 바꿀 것임 */
+.hero .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  margin: 0;
+  border-radius: 4px;
+  background: #FFFFFF;
+  opacity: 0.45;
+  transition: width 0.3s;
+}
+
+.hero .swiper-pagination-bullet-active {
+  width: 28px;
+  opacity: 1;
 }
 
 /* ===== 메인: 히스토리 ===== */
@@ -1519,7 +1535,7 @@ textarea.input:focus {
     height: 540px;
   }
 
-  .hero::after {
+  .hero .swiper-slide::after {
     background: linear-gradient(0deg, rgba(28, 20, 15, 0.8), rgba(28, 20, 15, 0.1));
   }
 
