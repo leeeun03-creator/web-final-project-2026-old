@@ -1185,6 +1185,13 @@ textarea.input:focus {
   line-height: 24px;
 }
 
+/* 0개일 때 − 버튼 흐리게 할 것임 */
+.qty .minus.off {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+}
+
 .count {
   width: 22px;
   font-weight: 600;

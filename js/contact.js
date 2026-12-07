@@ -17,7 +17,104 @@ breadModal.addEventListener('click', function (e) {
   }
 });
 
-// 선택 완료 누르면 닫을 것임
+// 선택 완료 누르면 고른 빵 보여 주고 닫을 것임
 doneBtn.addEventListener('click', function () {
+  showPick();
   breadModal.classList.remove('open');
 });
+
+// 빵 수량임
+const breads = document.querySelectorAll('.bread');
+const selectNum = document.querySelector('.select-num');
+const selectText = document.querySelector('.select-text');
+
+breads.forEach(function (bread) {
+  const minus = bread.querySelector('.minus');
+  const plus = bread.querySelector('.plus');
+  const count = bread.querySelector('.count');
+
+  // + 누르면 1개 늘릴 것임
+  plus.addEventListener('click', function () {
+    count.textContent = Number(count.textContent) + 1;
+    updateModal();
+  });
+
+  // − 누르면 1개 줄일 것임 (0 밑으로는 안 감)
+  minus.addEventListener('click', function () {
+    if (Number(count.textContent) > 0) {
+      count.textContent = Number(count.textContent) - 1;
+    }
+    updateModal();
+  });
+});
+
+// 모달 아래 '몇 개 선택' 글자 바꿀 것임
+function updateModal() {
+  let num = 0;
+  let names = [];
+
+  breads.forEach(function (bread) {
+    const n = Number(bread.querySelector('.count').textContent);
+    const name = bread.querySelector('.bread-name').textContent;
+    const minus = bread.querySelector('.minus');
+
+    if (n > 0) {
+      num = num + n;
+      names.push(name + ' ' + n);
+      minus.classList.remove('off');
+    } else {
+      minus.classList.add('off');
+    }
+  });
+
+  selectNum.textContent = num + '개 선택';
+  selectText.textContent = names.join(', ');
+}
+
+// 신청서에 고른 빵 카드랑 합계 보여 줄 것임
+const pick = document.querySelector('.pick');
+const pickList = document.querySelector('.pick-list');
+const pickCount = document.querySelector('.pick-count');
+const pickSum = document.querySelector('.pick-sum');
+
+function showPick() {
+  let num = 0;
+  let sum = 0;
+  pickList.innerHTML = '';
+
+  breads.forEach(function (bread) {
+    const n = Number(bread.querySelector('.count').textContent);
+    const name = bread.querySelector('.bread-name').textContent;
+    const img = bread.querySelector('.bread-img').getAttribute('src');
+    const price = Number(bread.dataset.price);
+
+    if (n > 0) {
+      num = num + n;
+      sum = sum + price * n;
+      pickList.innerHTML += `
+        <li class="pick-item">
+          <img class="pick-img" src="${img}" alt="${name}">
+          <div class="pick-info">
+            <div>
+              <p class="pick-name">${name}</p>
+              <p class="pick-num">${n}개</p>
+            </div>
+            <p class="pick-price">${(price * n).toLocaleString()}원</p>
+          </div>
+        </li>`;
+    }
+  });
+
+  pickCount.textContent = '합계 (' + num + '개)';
+  pickSum.textContent = sum.toLocaleString() + '원';
+
+  // 고른 빵 있을 때만 보일 것임
+  if (num > 0) {
+    pick.classList.add('show');
+  } else {
+    pick.classList.remove('show');
+  }
+}
+
+// 처음엔 − 버튼 흐리게 할 것임
+updateModal();
