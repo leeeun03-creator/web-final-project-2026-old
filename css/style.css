@@ -1849,3 +1849,8 @@ textarea.input:focus {
     line-height: 30px;
   }
 }
+
+/* 다크모드일 때 로고 밝은 색으로 바꿀 것임 */
+body.dark-mode .logo-img {
+  content: url(../images/logo/symbol-dark.svg);
+}
